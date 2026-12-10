@@ -1,21 +1,84 @@
-# hull_identification_number
+# Boat HIN Decoder
 
-Boat Hull Identification Number (HIN) Decoder 
+Decode a boat's Hull Identification Number (HIN) and look up its manufacturer, offline, on iOS and Android.
 
-## Key Tech Used
-- BLoC for state management
-- RegEx and String Parsing used for user input pattern matching to avoid input errors.
-- Compressed JSON file for the entire 16K+ Coast Guard MIC Database
-- In app data allows for usage when there is poor or no cell coverage
-- Using BLoC repository to data management. This allows for future refactoring to third party API.
-- Adaptive UI using dart.io for platform, orientation, width and height 
-- theme.dart to allow for universal UI modifications via ThemeData
--   Packages used:
-  - equatable: ^2.0.5 
-  - bloc: ^8.1.2 
-  - flutter_bloc: ^8.1.3 
-  - google_fonts: ^6.1.0 
-  - go_router: ^12.1.1 
-  - url_launcher: ^6.2.1
+## Features
 
+- Decodes all three U.S. Coast Guard HIN formats (straight year, model year, current)
+- Manufacturer lookup from 16,217 bundled Coast Guard MIC records
+- Input validation with plain-language correction messages
+- Works without a network connection
+- FAQ screen explaining each HIN format
 
+## Tech stack
+
+- Flutter / Dart (SDK 3.1.5+)
+- State management: `flutter_bloc` (Cubit)
+- Routing: `go_router`
+- Models: `equatable`
+- Other: `url_launcher`, `package_info_plus`, `device_info_plus`, `permission_handler`, `styled_text`, `google_fonts`, `flutter_native_splash`
+
+## Getting started
+
+### Prerequisites
+
+- Flutter SDK installed (`flutter doctor` passes)
+- Xcode for iOS builds, Android Studio for Android builds
+
+### Install and run
+
+```bash
+git clone https://github.com/AllyTechEngineering/hull_identification_number_production.git
+cd hull_identification_number_production
+flutter pub get
+flutter run
+```
+
+### Build for release
+
+```bash
+flutter build ios --release
+flutter build appbundle --release
+```
+
+## Usage
+
+1. Enter the 12-character HIN from the boat's transom.
+2. Tap **Decode HIN**.
+3. Read the decoded fields (manufacturer code, serial number, production month and year, model year) and the manufacturer details.
+4. Tap **Clear HIN** to start over. Use the FAQ icon for help identifying the format.
+
+## Project structure
+
+```
+lib/
+├── blocs/          # HinDataCubit, MicDataCubit and states
+├── models/         # HIN, MIC and error models
+├── repositories/   # MicRepository (manufacturer data access)
+├── screens/        # Home, FAQ, About
+├── utilities/      # Validator, decoder, theme, layout helpers
+└── mic_data/       # Bundled Coast Guard MIC database (JSON)
+assets/             # Format diagrams, backgrounds, splash
+```
+
+## Testing
+
+```bash
+flutter test
+```
+
+## Data source
+
+Manufacturer records are from the U.S. Coast Guard Manufacturer Identification Code (MIC) database.
+
+## Privacy
+
+No accounts and no data collection. All decoding and lookups run on the device.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Author
+
+Bob Taylor · AllyTech Engineering
